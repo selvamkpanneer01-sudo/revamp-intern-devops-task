@@ -116,6 +116,7 @@ resource "aws_ecr_repository" "order" {
 resource "aws_instance" "app_server" {
   ami                  = data.aws_ami.ubuntu.id
   instance_type        = var.instance_type
+  key_name             = var.key_pair_name
   iam_instance_profile = aws_iam_instance_profile.ec2_profile.name
 
   vpc_security_group_ids = [
